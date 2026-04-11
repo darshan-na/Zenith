@@ -1,5 +1,7 @@
 #include "includes/markdown_parser.h"
 #include <cmark-gfm.h>
+#include <cmark-gfm-core-extensions.h>
+#include <cmark-gfm-extension_api.h>
 #include <regex>
 #include <algorithm>
 
@@ -89,14 +91,27 @@ static std::string add_heading_ids(const std::string &html) {
 
 // Parse the markdown content and convert it to HTML
 std::string MarkdownParser::parse_markdown(const std::string& markdown) {
-    auto content = markdown.c_str();
-    cmark_node* doc = cmark_parse_document(content, markdown.size(), CMARK_OPT_DEFAULT);
-    char* html = cmark_render_html(doc, CMARK_OPT_UNSAFE, nullptr);
+    // Register GFM extensions (table, strikethrough, etc.)
+    cmark_gfm_core_extensions_ensure_registered();
+
+    cmark_parser *parser = cmark_parser_new(CMARK_OPT_DEFAULT);
+
+    // Attach the table extension
+    cmark_syntax_extension *table_ext = cmark_find_syntax_extension("table");
+    if (table_ext) {
+        cmark_parser_attach_syntax_extension(parser, table_ext);
+    }
+
+    cmark_parser_feed(parser, markdown.c_str(), markdown.size());
+    cmark_node *doc = cmark_parser_finish(parser);
+
+    char* html = cmark_render_html(doc, CMARK_OPT_UNSAFE, cmark_parser_get_syntax_extensions(parser));
     std::string result(html);
     // Add ids to headings so in-page anchors work
     result = add_heading_ids(result);
-    cmark_node_free(doc);
     free(html);
+    cmark_node_free(doc);
+    cmark_parser_free(parser);
     return result;
 }
 

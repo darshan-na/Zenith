@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Find cmark-gfm
 find_library(CMARK_GFM_LIB NAMES cmark-gfm libcmark-gfm)
+find_library(CMARK_GFM_EXTENSIONS_LIB NAMES cmark-gfm-extensions libcmark-gfm-extensions)
 find_path(CMARK_GFM_INCLUDE_DIR cmark-gfm.h)
 
 # Find tinyxml2
@@ -25,4 +26,4 @@ add_executable(zenith
     src/utils.cpp
 )
 
-target_link_libraries(zenith PRIVATE ${CMARK_GFM_LIB} ${TINYXML2_LIB} yaml-cpp)
+target_link_libraries(zenith PRIVATE ${CMARK_GFM_LIB} ${CMARK_GFM_EXTENSIONS_LIB} ${TINYXML2_LIB} yaml-cpp)
