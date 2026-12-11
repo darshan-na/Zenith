@@ -869,6 +869,7 @@ h1 code, h2 code, h3 code, h4 code { font-size: .88em; }
   color: var(--tx);
 }
 
+[data-page="resume"] .prose h3 + p,
 [data-page="resume"] .prose h4 + p {
   margin: .1em 0 .55em;
   font-family: var(--sans);
@@ -935,15 +936,23 @@ h1 code, h2 code, h3 code, h4 code { font-size: .88em; }
   body[data-section="resume"] .site-name { font-family: var(--serif); font-size: 20pt; color: #000; }
   body[data-section="resume"] .site-nav,
   [data-page="resume"] .post-header { display: none; }
-  [data-page="resume"] .prose h2 { margin: .9em 0 .3em; color: #000; }
+  [data-page="resume"] .prose h2 { margin: .8em 0 .3em; color: #000; }
   [data-page="resume"] .prose h3 { font-size: 10.5pt; margin: .5em 0 0; }
   /* role on the left, dates on the right, like a printed resume */
   [data-page="resume"] .prose h4 { float: left; font-size: 9.5pt; margin: .3em 1em 0 0; }
   [data-page="resume"] .prose h4 + p { margin: .3em 0 .15em; text-align: right; color: #333; }
   [data-page="resume"] .prose h4 + p + * { clear: both; }
+  /* Education: university with the years on the right */
+  [data-page="resume"] .prose h3:has(+ p) { float: left; margin-right: 1em; }
+  [data-page="resume"] .prose h3 + p { margin: .55em 0 0; text-align: right; color: #333; }
+  [data-page="resume"] .prose h3 + p + * { clear: both; }
   [data-page="resume"] .prose p,
   [data-page="resume"] .prose ul { margin-bottom: .25em; }
   [data-page="resume"] .prose p:has(> a[href$="/projects/"]:only-child) { display: none; }
+  [data-page="resume"] .prose > p:first-child { margin-bottom: .3em; }   /* not the web gap under the title */
+  /* nothing after the last line, or Chrome adds a blank second page */
+  body[data-section="resume"] main, [data-page="resume"], [data-page="resume"] .prose,
+  [data-page="resume"] .prose > :last-child { margin-bottom: 0; padding-bottom: 0; }
   [data-page="resume"] .prose li + li { margin-top: 0; }
   [data-page="resume"] .prose h3,
   [data-page="resume"] .prose h4 { break-after: avoid; }
