@@ -304,6 +304,9 @@ int main(int argc, char **argv)
     fs::create_directories(output_dir + "/projects");
     FileUtils::copy_directory(assets_dir, output_dir + "/assets");
     FileUtils::copy_directory(images_dir, output_dir + "/images");
+    // content/files/ holds downloads (like the resume PDF), served as-is at /files/.
+    if (fs::is_directory(content_dir + "/files"))
+        FileUtils::copy_directory(content_dir + "/files", output_dir + "/files");
 
     PageGenerator page_gen(template_dir, site);
     const std::string draft_badge = "<span class=\"draft-badge\">Draft</span>";

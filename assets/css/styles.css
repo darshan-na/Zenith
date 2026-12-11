@@ -903,8 +903,9 @@ h1 code, h2 code, h3 code, h4 code { font-size: .88em; }
 /* ---------- Print ---------- */
 
 @media print {
-  .site-header, .site-footer, .post-nav, .copy-button, .anchor, .skip-link { display: none !important; }
-  body { background: #fff; color: #000; font-size: 11pt; }
+  .site-header, .site-footer, .post-nav, .copy-button, .anchor, .skip-link, .no-print { display: none !important; }
+  html, body { background: #fff; }
+  body { color: #000; font-size: 11pt; }
   .prose a { color: inherit; text-decoration: underline; }
   .prose pre { white-space: pre-wrap; border: 1px solid #ccc; }
 
@@ -924,7 +925,7 @@ h1 code, h2 code, h3 code, h4 code { font-size: .88em; }
   [data-page="resume"] .prose h4 + p + * { clear: both; }
   [data-page="resume"] .prose p,
   [data-page="resume"] .prose ul { margin-bottom: .25em; }
-  [data-page="resume"] .prose p:has(> a[href="/projects/"]:only-child) { display: none; }
+  [data-page="resume"] .prose p:has(> a[href$="/projects/"]:only-child) { display: none; }
   [data-page="resume"] .prose li + li { margin-top: 0; }
   [data-page="resume"] .prose h3,
   [data-page="resume"] .prose h4 { break-after: avoid; }
