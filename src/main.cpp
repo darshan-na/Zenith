@@ -132,7 +132,7 @@ std::vector<Entry> load_entries(const std::string &dir, const std::string &url_p
         }
         if (e.date.empty() && !slug_from_filename)
             std::cerr << "warning: " << source << ": missing 'date' (use YYYY-MM-DD)\n";
-        else if (format_date(e.date, "long") == e.date)
+        else if (!e.date.empty() && format_date(e.date, "long") == e.date)  // pages may leave the date out
             std::cerr << "warning: " << source << ": date '" << e.date << "' is not YYYY-MM-DD\n";
         if (e.description.empty() && !slug_from_filename)
             std::cerr << "warning: " << source << ": missing 'description' (shown in lists, RSS and link previews)\n";
@@ -153,6 +153,7 @@ std::vector<Entry> load_entries(const std::string &dir, const std::string &url_p
         e.tags = split_tags(meta["tags"]);
         e.technologies = split_list(meta["technologies"]);
         e.menu = to_lower(meta["menu"]);
+        e.pdf = meta["pdf"];
         if (!e.menu.empty() && e.menu != "header" && e.menu != "footer")
             std::cerr << "warning: " << source << ": menu should be 'header' or 'footer', not '" << e.menu << "'\n";
         e.html = MarkdownParser::parse_markdown(md);
@@ -389,10 +390,13 @@ int main(int argc, char **argv)
                       format_date(page.date, "long") + "</time>" + (page.draft ? draft_badge : "") + "</p>";
         else if (page.draft)
             updated = "<p class=\"post-meta\">" + draft_badge + "</p>";
+        // pdf: in the front matter puts a "Download PDF" link beside the title
+        const std::string pdf = page.pdf.empty() ? "" : "<a class=\"page-pdf\" href=\"" + html_escape(page.pdf) + "\">Download PDF</a>";
         page_gen.generate_page("page.html",
                                {{"title", html_escape(page.title)},
                                 {"slug", page.slug},
                                 {"updated", updated},
+                                {"pdf", pdf},
                                 {"content", page.html}},
                                {page.title, page.description, page.url, page.slug},
                                output_dir + page.url);

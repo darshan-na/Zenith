@@ -18,6 +18,7 @@ struct Entry {
     int reading_minutes = 0;
     bool draft = false;
     std::string menu;                       // pages: "header", "footer" or empty
+    std::string pdf;                        // pages: optional file linked as "Download PDF"
 };
 
 // Site-wide values available to every template.

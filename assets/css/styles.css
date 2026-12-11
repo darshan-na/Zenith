@@ -287,6 +287,21 @@ main { flex: 1; min-width: 0; }
   font-variant-numeric: tabular-nums;
 }
 
+/* Page title with an optional "Download PDF" link on the right */
+.page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+}
+.page-pdf {
+  font-family: var(--sans);
+  font-size: .875rem;
+  color: var(--tx-2);
+}
+.page-pdf:hover { color: var(--tx-strong); }
+
 .draft-badge {
   display: inline-block;
   margin-left: .75em;
@@ -813,7 +828,10 @@ h1 code, h2 code, h3 code, h4 code { font-size: .88em; }
    Markdown conventions: ## section, ### organisation, #### role,
    then a one-line paragraph with the dates, then bullets. */
 
+/* Contact line sits right under the title, like a subtitle */
+[data-page="resume"] .post-header { margin-bottom: .6rem; }
 [data-page="resume"] .prose > p:first-child {
+  margin: 0 0 2.25rem;
   font-family: var(--sans);
   font-size: .875rem;
   color: var(--tx-2);
