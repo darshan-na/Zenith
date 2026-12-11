@@ -1,6 +1,13 @@
-<div class="row">
-    <div class="col-md-8 offset-md-2">
-        <h1>{{title}}</h1>
-        {{content}}
-    </div>
-</div>
+<article class="post">
+  <header class="post-header">
+    <h1>{{title}}</h1>
+    <p class="post-meta"><time datetime="{{date}}">{{date_display}}</time><span class="sep">·</span>{{reading_time}}{{draft}}</p>
+  </header>
+  <div class="prose">
+{{content}}
+  </div>
+  <footer class="post-footer">
+    {{tags}}
+    {{post_nav}}
+  </footer>
+</article>

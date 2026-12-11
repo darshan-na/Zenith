@@ -3,6 +3,7 @@
 #include <filesystem>
 #include <algorithm>
 #include <cctype>
+#include <iostream>
 
 namespace fs = std::filesystem;
 
@@ -14,17 +15,28 @@ std::string FileUtils::read_file(const std::string& path) {
     return content;
 }
 
-// Write the contents to a file
+// Write the contents to a file, creating parent directories as needed
 void FileUtils::write_file(const std::string& path, const std::string& content) {
-    std::ofstream file(path);
+    fs::path p(path);
+    if (p.has_parent_path()) fs::create_directories(p.parent_path());
+    std::ofstream file(path, std::ios::binary);
     file << content;
-    file.close();
 }
 
-// Copy a directory
+// Copy a directory (recursively). A missing source is reported, not fatal.
 void FileUtils::copy_directory(const std::string& src, const std::string& dst) {
+    if (!fs::is_directory(src)) {
+        std::cerr << "warning: directory " << src << " not found, skipping copy\n";
+        return;
+    }
     fs::create_directories(dst);
-    fs::copy(src, dst, fs::copy_options::recursive);
+    for (const auto& entry : fs::recursive_directory_iterator(src)) {
+        const auto name = entry.path().filename().string();
+        if (name == ".DS_Store") continue;
+        const auto target = fs::path(dst) / fs::relative(entry.path(), src);
+        if (entry.is_directory()) fs::create_directories(target);
+        else fs::copy_file(entry.path(), target, fs::copy_options::overwrite_existing);
+    }
 }
 
 // Slugify a string 

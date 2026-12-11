@@ -1,29 +1,27 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <ctime> 
 
 struct RSSItem
 {
     std::string title;
     std::string description;
     std::string link;
-    std::string pub_date;
+    std::string pub_date; // RFC-822, e.g. "Fri, 19 Dec 2025 00:00:00 GMT"
+};
+
+struct RSSChannel
+{
+    std::string title;
+    std::string link;        // site URL
+    std::string description;
+    std::string feed_url;    // absolute URL of rss.xml itself
+    std::string last_build_date; // RFC-822; empty means "now"
 };
 
 class RSSGenerator
 {
 public:
-    static void generate_rss(const std::vector<RSSItem> &items, const std::string &output_path);
-    static std::string format_rfc822_date(time_t t) {
-    tm tm{};
-    char buf[128];
-#ifdef _WIN32
-    gmtime_s(&tm, &t);  // Windows safe version
-#else
-    gmtime_r(&t, &tm);  // POSIX safe version
-#endif
-    strftime(buf, sizeof(buf), "%a, %d %b %Y %H:%M:%S GMT", &tm);
-    return std::string(buf);
-}
+    static void generate_rss(const RSSChannel &channel, const std::vector<RSSItem> &items,
+                             const std::string &output_path);
 };
