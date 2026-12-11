@@ -236,7 +236,7 @@ int main(int argc, char **argv)
     site.asset_version = short_hash(FileUtils::read_file(assets_dir + "/css/styles.css") +
                                     FileUtils::read_file(assets_dir + "/js/scripts.js"));
     const std::string blog_intro = config_value(config, "blog_intro",
-                                                "Notes on systems programming, Linux internals and distributed systems.");
+                                                "Databases, Linux internals, distributed systems and ML inference, explained in depth.");
     int home_posts = 5;
     try
     {
